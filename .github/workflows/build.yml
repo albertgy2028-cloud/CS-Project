@@ -1,0 +1,22 @@
+name: Build and Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B clean package
+      - run: |
+          printf '5\n3\n6\n1\n0\n' | java -jar target/nba-season-database-1.0.0.jar | tee output.txt
+          grep -q "Oklahoma City Thunder: 68 W, 14 L" output.txt
+          grep -q "Teams (30)" output.txt
+          grep -q "Boston Celtics vs New York Knicks | 132-109" output.txt

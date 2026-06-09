@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+nba.db
+.venv/
+__pycache__/
+*.class
